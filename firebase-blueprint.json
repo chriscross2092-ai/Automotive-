@@ -1,0 +1,174 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user's partner affiliate profile, commission rate, and notification preferences.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "displayName": { "type": "string", "description": "User display name." },
+        "email": { "type": "string", "description": "User Google account email." },
+        "fairCommissionRatePercent": { "type": "number", "description": "Partner commission rate percentage (2.0 to 10.0)." },
+        "partnerTag": { "type": "string", "description": "Referral query parameter tag." },
+        "amazonAssociatesTag": { "type": "string", "description": "Amazon Associates store ID." },
+        "affiliateNetworkId": { "type": "string", "description": "Third-party affiliate network publisher ID." },
+        "payoutContactEmail": { "type": "string", "description": "Contact email for payout CSV statements." },
+        "shippingAlertsEnabled": { "type": "boolean", "description": "Whether shipping & ETA alerts are enabled." },
+        "garageSpecialsEnabled": { "type": "boolean", "description": "Whether garage specials alerts are enabled." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp when created." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp when updated." }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "email",
+        "fairCommissionRatePercent",
+        "partnerTag",
+        "shippingAlertsEnabled",
+        "garageSpecialsEnabled",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SavedVehicle": {
+      "title": "SavedVehicle",
+      "description": "A vehicle saved in the user's garage for strict compatibility filtering and sale alerts.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "year": { "type": "integer", "description": "Model year (1960-2030)." },
+        "make": { "type": "string", "description": "Vehicle manufacturer." },
+        "model": { "type": "string", "description": "Vehicle model." },
+        "engineTrim": { "type": "string", "description": "Engine or trim descriptor." },
+        "nickname": { "type": "string", "description": "Optional user nickname." },
+        "active": { "type": "boolean", "description": "Whether this vehicle is currently active for searches." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp when created." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp when updated." }
+      },
+      "required": [
+        "userId",
+        "year",
+        "make",
+        "model",
+        "engineTrim",
+        "nickname",
+        "active",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CartItem": {
+      "title": "CartItem",
+      "description": "A supplier offer item in the user's shopping cart.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "partId": { "type": "string", "description": "Catalog part identifier." },
+        "offerId": { "type": "string", "description": "Supplier offer identifier." },
+        "quantity": { "type": "integer", "description": "Quantity (1-99)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp when created." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp when updated." }
+      },
+      "required": [
+        "userId",
+        "partId",
+        "offerId",
+        "quantity",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "OrderRecord": {
+      "title": "OrderRecord",
+      "description": "Confirmed supplier order and partner commission ledger entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "supplierName": { "type": "string", "description": "Fulfilling parts or tire supplier." },
+        "itemsSummary": { "type": "string", "description": "Ordered items description." },
+        "totalAmount": { "type": "number", "description": "Total order amount paid." },
+        "status": {
+          "type": "string",
+          "enum": ["Order Confirmed", "Ready for Pickup", "Shipped", "Delivered"],
+          "description": "Current order fulfillment status."
+        },
+        "vehicleLabel": { "type": "string", "description": "Target vehicle label." },
+        "supplierUrl": { "type": "string", "description": "Affiliate-tagged supplier link." },
+        "commissionRatePercent": { "type": "number", "description": "Fair commission percentage applied." },
+        "commissionEarned": { "type": "number", "description": "Commission amount earned." },
+        "estimatedArrival": { "type": "string", "description": "Customer ETA summary." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp when created." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp when updated." }
+      },
+      "required": [
+        "userId",
+        "supplierName",
+        "itemsSummary",
+        "totalAmount",
+        "status",
+        "vehicleLabel",
+        "supplierUrl",
+        "commissionRatePercent",
+        "commissionEarned",
+        "estimatedArrival",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserReview": {
+      "title": "UserReview",
+      "description": "A user-submitted part review synced to the user's cloud profile.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the reviewer." },
+        "partId": { "type": "string", "description": "Catalog part identifier." },
+        "authorName": { "type": "string", "description": "Reviewer display name." },
+        "vehicleLabel": { "type": "string", "description": "Vehicle the part was installed on." },
+        "rating": { "type": "integer", "description": "Star rating (1-5)." },
+        "title": { "type": "string", "description": "Review headline." },
+        "comment": { "type": "string", "description": "Detailed review notes." },
+        "verifiedPurchase": { "type": "boolean", "description": "Whether purchase is marked verified." },
+        "helpfulCount": { "type": "integer", "description": "Helpful votes count." },
+        "mileageDriven": { "type": "string", "description": "Mileage driven on the part." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp when created." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp when updated." }
+      },
+      "required": [
+        "userId",
+        "partId",
+        "authorName",
+        "vehicleLabel",
+        "rating",
+        "title",
+        "comment",
+        "verifiedPurchase",
+        "helpfulCount",
+        "mileageDriven",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User partner profile, commission settings, and notification preferences."
+    },
+    "/users/{userId}/saved_vehicles/{vehicleId}": {
+      "schema": { "$ref": "#/entities/SavedVehicle" },
+      "description": "Saved garage vehicles for strict fitment filtering and sale alerts."
+    },
+    "/users/{userId}/cart_items/{cartItemId}": {
+      "schema": { "$ref": "#/entities/CartItem" },
+      "description": "Active supplier cart items for checkout."
+    },
+    "/users/{userId}/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/OrderRecord" },
+      "description": "Placed supplier orders, customer ETAs, and partner commission ledger."
+    },
+    "/users/{userId}/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/UserReview" },
+      "description": "User-submitted part reviews."
+    }
+  }
+}

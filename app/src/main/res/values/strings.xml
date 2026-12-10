@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">Auto Part Buddy</string>
+    <string name="nav_search">Search</string>
+    <string name="nav_repair_buddy">Repair Buddy</string>
+    <string name="nav_garage">Garage</string>
+    <string name="nav_cart">Cart</string>
+    <string name="search_placeholder">Search parts, OEM #, or symptoms…</string>
+    <string name="exact_fit_label">Exact Fit</string>
+    <string name="universal_fit_label">Universal Fit</string>
+    <string name="not_compatible_label">Does Not Fit</string>
+    <string name="select_vehicle_prompt">Select your vehicle</string>
+    <string name="compare_suppliers">Compare suppliers</string>
+    <string name="best_match_score">Match Score</string>
+    <string name="write_review">Write a Review</string>
+    <string name="place_order">Place Order</string>
+</resources>

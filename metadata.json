@@ -1,0 +1,6 @@
+{
+  "name": "Auto Part Buddy",
+  "description": "Search and compare top-rated auto parts by user reviews, price, and vehicle compatibility, and buy from any supplier.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

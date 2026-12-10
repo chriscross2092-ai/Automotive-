@@ -1,0 +1,78 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="240dp"
+    android:height="240dp"
+    android:viewportWidth="240"
+    android:viewportHeight="240">
+    <!-- Dark precision garage backdrop -->
+    <path
+        android:fillColor="#141A24"
+        android:pathData="M0,0h240v240h-240z" />
+
+    <!-- Subtle radial highlight ring -->
+    <path
+        android:fillColor="#1F293B"
+        android:pathData="M120,24a96,96 0 1,0 0,192a96,96 0 1,0 0,-192z" />
+
+    <!-- Outer tire rubber sidewall -->
+    <path
+        android:fillColor="#0B0F17"
+        android:strokeColor="#334155"
+        android:strokeWidth="3"
+        android:pathData="M120,34a86,86 0 1,0 0,172a86,86 0 1,0 0,-172z" />
+
+    <!-- Tread shoulder ring -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#475569"
+        android:strokeWidth="6"
+        android:pathData="M120,44a76,76 0 1,0 0,152a76,76 0 1,0 0,-152z" />
+
+    <!-- Inner tire bead ring -->
+    <path
+        android:fillColor="#1E293B"
+        android:strokeColor="#64748B"
+        android:strokeWidth="2.5"
+        android:pathData="M120,66a54,54 0 1,0 0,108a54,54 0 1,0 0,-108z" />
+
+    <!-- Alloy wheel barrel -->
+    <path
+        android:fillColor="#0F172A"
+        android:strokeColor="#CBD5E1"
+        android:strokeWidth="4"
+        android:pathData="M120,72a48,48 0 1,0 0,96a48,48 0 1,0 0,-96z" />
+
+    <!-- 5-spoke performance alloy rim -->
+    <path
+        android:fillColor="#94A3B8"
+        android:pathData="M115,74h10l-2,38h-6z" />
+    <path
+        android:fillColor="#94A3B8"
+        android:pathData="M162,102l4,9l-36,12l-3,-6z" />
+    <path
+        android:fillColor="#94A3B8"
+        android:pathData="M149,157l-8,6l-21,-32l6,-4z" />
+    <path
+        android:fillColor="#94A3B8"
+        android:pathData="M91,157l8,6l21,-32l-6,-4z" />
+    <path
+        android:fillColor="#94A3B8"
+        android:pathData="M78,102l-4,9l36,12l3,-6z" />
+
+    <!-- Center hub & lug ring -->
+    <path
+        android:fillColor="#334155"
+        android:strokeColor="#E2E8F0"
+        android:strokeWidth="2"
+        android:pathData="M120,104a16,16 0 1,0 0,32a16,16 0 1,0 0,-32z" />
+    <path
+        android:fillColor="#F97316"
+        android:pathData="M120,113a7,7 0 1,0 0,14a7,7 0 1,0 0,-14z" />
+
+    <!-- Accent tread blocks -->
+    <path
+        android:fillColor="#F97316"
+        android:pathData="M112,26h16v6h-16z" />
+    <path
+        android:fillColor="#38BDF8"
+        android:pathData="M112,208h16v6h-16z" />
+</vector>
